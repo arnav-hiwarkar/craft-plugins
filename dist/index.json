@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "serial": 2,
-  "issued": 1794543950,
-  "expires": 1797135950,
+  "serial": 3,
+  "issued": 1795844099,
+  "expires": 1798436099,
   "vendors": [
     {
       "login": "arnav-hiwarkar",
@@ -42,5 +42,6 @@
       "stars_date": ""
     }
   ],
-  "revocations": []
+  "revocations": [],
+  "schema_minor": 1
 }
