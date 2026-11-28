@@ -20,6 +20,17 @@ No bot and no CI. One maintainer handles each PR:
    ```
    Re-run build + sign at least every 3 weeks: signed metadata expires after 30 days.
 
+## Re-signing
+
+Signing depends only on the owner's key, on the owner's machine (`~/.config/craft/catalogue.key`,
+or the path in `CRAFT_CATALOGUE_KEY`). Nothing else can sign, so the owner runs `bin/resign` at least
+every 3 weeks. It builds, signs, checks the signature against the trusted key with `bin/verify`, and
+stops without committing if that fails; otherwise it commits `dist` and pushes `main` to Forgejo and
+GitHub.
+
+film-looks is a placeholder until its repository is published, so the online build fails today. Until
+then run `OFFLINE=1 bin/resign`, which skips the repository and download checks.
+
 ## Reports and the kill list
 
 - Reports arrive as issues from the **Report plugin** form. Any report labelled `security` or
