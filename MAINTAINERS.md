@@ -22,14 +22,24 @@ No bot and no CI. One maintainer handles each PR:
 
 ## Re-signing
 
-Signing depends only on the owner's key, on the owner's machine (`~/.config/craft/catalogue.key`,
-or the path in `CRAFT_CATALOGUE_KEY`). Nothing else can sign, so the owner runs `bin/resign` at least
-every 3 weeks. It builds, signs, checks the signature against the trusted key with `bin/verify`, and
-stops without committing if that fails; otherwise it commits `dist` and pushes `main` to Forgejo and
-GitHub.
+Signing depends only on the owner's key, on the owner's machine (`~/.config/craft/catalogue.key`).
+Nothing else can sign, so the owner re-signs at least every 3 weeks:
 
-film-looks is a placeholder until its repository is published, so the online build fails today. Until
-then run `OFFLINE=1 bin/resign`, which skips the repository and download checks.
+1. Build the tool from craft-extensions (branch `catalogue-tool` until it merges into `plugin-beta`):
+   `cargo build --release -p craft-ext-cli -j 3`, which produces `target/release/craft-ext`.
+2. From this repository:
+   ```sh
+   craft-ext catalogue resign --repo . --key ~/.config/craft/catalogue.key --offline
+   git add dist && git commit -m "Publish catalogue serial N" && git push forgejo main && git push github main
+   ```
+   `resign` reads the current serial, builds, signs, then runs `craft-ext catalogue verify --repo .
+   --after-serial <previous>` against the trusted keys compiled into the tool (signature, a higher
+   serial, at least 25 days to expiry). If any step fails it puts `dist` back to its previous bytes and
+   exits non-zero; commit nothing then. It never runs git.
+
+`--offline` skips the repository and download checks and prints a warning. Keep it only while
+film-looks is a placeholder whose repository is not yet published; drop it once the online build passes.
+`craft-ext catalogue verify --repo . [--after-serial N]` checks a published index on its own.
 
 ## Reports and the kill list
 
